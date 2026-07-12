@@ -1,0 +1,32 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+fixtures/synth/
+apps/web/dist/
+packages/*/dist/
+coverage/
+.playwright-mcp/
+test-results/
+playwright-report/
+*.log
+
+# --- OS files (.DS_Store already covered above) ---
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# --- Editor / IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- Environment / secrets (none used today — insurance for a public repo) ---
+.env
+.env.*
+!.env.example
+
+# --- Local tool state ---
+.claude/settings.local.json
+*.local
