@@ -1,0 +1,4 @@
+# bun test runs every *.test.ts in the repo (packages/ and apps/web).
+# Playwright specs are named *.e2e.ts so they never collide.
+[test]
+root = "."

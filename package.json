@@ -1,0 +1,30 @@
+{
+  "name": "@subsurface/cortextra",
+  "version": "0.1.0",
+  "description": "Cortextra: local-first second brain for any Obsidian vault. Deterministic recall, memory catalogue, MCP tools, GPU graph.",
+  "license": "MIT",
+  "bin": { "cortextra": "./packages/cli/dist/main.js" },
+  "files": ["packages/*/dist", "apps/web/dist", "README.md"],
+  "engines": { "bun": ">=1.2" },
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "build": "bun run build:web && bun run build:pkgs",
+    "build:web": "cd apps/web && bunx vite build",
+    "build:pkgs": "bun build packages/cli/src/main.ts --target=bun --outdir packages/cli/dist",
+    "embed:web": "bun scripts/embed-web.ts",
+    "compile": "bun run build:web && bun run embed:web && bun build packages/cli/src/main.ts --compile --outfile dist/cortextra",
+    "lint": "bun run lint:core && bun test packages/core/test/allowlist.test.ts",
+    "lint:core": "eslint --config packages/core/eslint.config.mjs packages/core",
+    "perf:budgets": "bun run packages/core/bench/perfCheck.ts",
+    "test:e2e": "playwright test",
+    "test:claude": "bun scripts/test-claude.ts",
+    "shots": "playwright test --grep @golden --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@types/bun": "^1.2.0",
+    "@typescript-eslint/parser": "^8.20.0",
+    "eslint": "^9.18.0",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@cortextra/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": { "cortextra": "./src/main.ts" },
+  "exports": {
+    ".": "./src/main.ts",
+    "./claudeAdapter": "./src/claudeAdapter.ts",
+    "./clipboard": "./src/clipboard.ts",
+    "./render": "./src/render.ts"
+  },
+  "dependencies": {
+    "@cortextra/core": "workspace:*",
+    "@cortextra/shared": "workspace:*",
+    "@cortextra/server": "workspace:*",
+    "@cortextra/mcp": "workspace:*",
+    "commander": "^12.1.0",
+    "yaml": "^2.7.0"
+  }
+}
