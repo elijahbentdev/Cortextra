@@ -425,13 +425,13 @@ life. The short version:
 
 1. 🍴 Fork + branch from `main`.
 2. 🧪 `bun test` and `bun run lint` must stay green (CI runs them on Windows, macOS, and
-   Linux). New behavior needs a test; the PRDs in [docs/prds/](docs/prds/) are the spec.
+   Linux). 
 3. 🎯 Respect the architecture boundaries: `core` has **no** server, UI, or LLM
    dependencies (a lint rule + allowlist test enforce this — recall must stay
    deterministic).
 4. 📝 Open a PR with a clear description. Small, focused PRs merge fastest.
 
-Found a bug or want a feature? [Open an issue](https://github.com/Pixelfreakart/CORTEXTRA/issues) —
+Found a bug or want a feature? [Open an issue](https://github.com/elijahbentdev/CORTEXTRA/issues) —
 repros with `--json` output or a failing test are gold. 💛
 
 ## 📄 License
