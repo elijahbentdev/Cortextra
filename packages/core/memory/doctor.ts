@@ -10,7 +10,11 @@ export type Finding = { code: string; severity: "error" | "warn" | "info";
                         detail: string; fix?: () => Promise<void> };
 
 async function readIndex(v: Vault): Promise<string> {
-  return v.readBrainFile("index.md").catch(() => "");
+  // Normalize CRLF -> LF: the index is processed line-by-line and matched against
+  // serializeLine() output (always LF). A CRLF vault (Obsidian on Windows, or a
+  // core.autocrlf checkout) would otherwise leave a stray \r on each split line,
+  // so quarantine/rewrite comparisons silently miss and --fix is not idempotent.
+  return (await v.readBrainFile("index.md").catch(() => "")).replace(/\r\n/g, "\n");
 }
 
 // Targets are checked against the index AND the disk: mid-fix the index can be

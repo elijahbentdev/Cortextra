@@ -85,6 +85,24 @@ describe("doctor (R-02.13/14, A-02.5)", () => {
     v.close();
   });
 
+  test("--fix stays idempotent on a CRLF vault (Windows/Obsidian, autocrlf checkout)", async () => {
+    const { vaultPath, home } = tempVaultFrom("corrupt-brain");
+    // Emulate a CRLF working tree: rewrite every fixture file's LF to CRLF.
+    const toCrlf = (dir: string) => {
+      for (const e of readdirSync(dir, { withFileTypes: true })) {
+        const p = join(dir, e.name);
+        if (e.isDirectory()) { toCrlf(p); continue; }
+        writeFileSync(p, readFileSync(p, "utf8").replace(/\r\n/g, "\n").replace(/\n/g, "\r\n"));
+      }
+    };
+    toCrlf(vaultPath);
+    const v = await Vault.open(vaultPath, { home });
+    await doctor(v, true);
+    const again = await doctor(v, true);
+    expect(again.filter(f => f.code !== "SYNC_CONFLICT")).toHaveLength(0);
+    v.close();
+  });
+
   test("sync conflicts are reported with both mtimes, never auto-picked", async () => {
     const { vaultPath, home } = tempVaultFrom("corrupt-brain");
     const v = await Vault.open(vaultPath, { home });

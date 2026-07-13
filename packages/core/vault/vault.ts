@@ -93,7 +93,9 @@ export class Vault {
   async walkBrain(): Promise<string[]> {
     const out: string[] = [];
     const walk = async (rel: string) => {
-      for (const e of await readdir(this.abs(rel), { withFileTypes: true }).catch(() => [])) {
+      const entries = (await readdir(this.abs(rel), { withFileTypes: true }).catch(() => []))
+        .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+      for (const e of entries) {
         const r = `${rel}/${e.name}`;
         if (e.isDirectory()) await walk(r); else out.push(r);
       }

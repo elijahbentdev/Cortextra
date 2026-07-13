@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Golden test fixtures are compared line-/byte-exactly by the suite. Pin them to
+# LF so a Windows checkout (core.autocrlf=true) can't rewrite them to CRLF and
+# break EOL-sensitive tests (e.g. doctor idempotence) only on the Windows runner.
+fixtures/golden/** text eol=lf
