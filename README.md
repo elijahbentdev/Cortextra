@@ -6,7 +6,7 @@
 
 **Deterministic recall · a memory catalogue any AI agent can write to · a GPU graph of everything**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/Pixelfreakart/CORTEXTRA/ci.yml?branch=main&label=CI&logo=github)](https://github.com/Pixelfreakart/CORTEXTRA/actions)
+[![CI](https://img.shields.io/github/actions/workflow/status/elijahbentdev/CORTEXTRA/ci.yml?branch=main&label=CI&logo=github)](https://github.com/elijahbentdev/CORTEXTRA/actions)
 [![Tests](https://img.shields.io/badge/tests-148_passing-brightgreen)](#-development)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](#-license)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg)](#%EF%B8%8F-contributing)
